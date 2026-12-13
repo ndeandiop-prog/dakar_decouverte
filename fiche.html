@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche du lieu - Dakar Découverte</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+  <header class="bg-white shadow">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between px-4 py-4">
+      <a href="index.html" class="text-xl font-bold text-orange-600">Dakar Découverte</a>
+      <div class="flex gap-2">
+        <a href="lieux.html" class="px-3 py-2 rounded hover:bg-orange-100 focus:outline-none focus:ring-2 focus:ring-orange-500">Lieux</a>
+        <a href="proposer.html" class="px-3 py-2 rounded hover:bg-orange-100 focus:outline-none focus:ring-2 focus:ring-orange-500">Proposer un lieu</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-10">
+    <a href="lieux.html" class="inline-block mb-6 bg-white border border-orange-500 text-orange-600 font-semibold px-4 py-2 rounded hover:bg-orange-500 hover:text-white focus:outline-none focus:ring-4 focus:ring-orange-300">← Retour à la liste</a>
+
+    <article class="bg-white rounded-lg shadow overflow-hidden">
+      <img id="image" src="" alt="" class="w-full h-64 md:h-96 object-cover">
+      <div class="p-6">
+        <span id="categorie" class="inline-block bg-orange-100 text-orange-700 text-sm font-semibold px-3 py-1 rounded-full"></span>
+        <h1 id="nom" class="text-3xl font-bold mt-3"></h1>
+        <p class="mt-1 text-slate-500">📍 <span id="adresse"></span></p>
+
+        <h2 class="text-xl font-bold mt-6">Description</h2>
+        <p id="description" class="mt-2 text-slate-700 leading-relaxed"></p>
+
+        <h2 class="text-xl font-bold mt-6">Horaires</h2>
+        <p id="horaires" class="mt-2 text-slate-700"></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="bg-slate-800 text-slate-300 text-center py-6">
+    <p>© 2026 Dakar Découverte</p>
+  </footer>
+
+  <script>
+    const lieux = {
+      1: { nom: "Île de Gorée", categorie: "Culture", adresse: "Île de Gorée, accessible en bateau depuis Dakar",
+           image: "https://placehold.co/1200x600/fb923c/ffffff?text=Goree",
+           description: "Une île chargée d'histoire, à quelques minutes en bateau de Dakar. On s'y promène dans de petites rues colorées et on peut visiter la Maison des Esclaves.",
+           horaires: "Ouvert tous les jours. Horaires des bateaux à vérifier sur place." },
+      2: { nom: "Lac Rose", categorie: "Site naturel", adresse: "Lac Rose (Retba), à l'est de Dakar",
+           image: "https://placehold.co/1200x600/ec4899/ffffff?text=Lac+Rose",
+           description: "Un lac connu pour sa couleur rose et ses dunes de sable. On peut y observer la récolte du sel et faire des balades en quad.",
+           horaires: "Accessible toute la journée. Le meilleur moment est en milieu de journée, quand la couleur est la plus vive." },
+      3: { nom: "Monument de la Renaissance africaine", categorie: "Culture", adresse: "Colline des Mamelles, Ouakam",
+           image: "https://placehold.co/1200x600/f59e0b/ffffff?text=Monument",
+           description: "Une immense statue qui domine la ville depuis la colline des Mamelles. Depuis son pied, on a une vue sur Dakar et l'océan.",
+           horaires: "Horaires à confirmer sur place." },
+      4: { nom: "Plage de Ngor", categorie: "Loisirs", adresse: "Ngor, Dakar",
+           image: "https://placehold.co/1200x600/0ea5e9/ffffff?text=Plage+de+Ngor",
+           description: "Une plage animée pour se baigner, se détendre ou rejoindre l'île de Ngor en pirogue. Des restaurants se trouvent juste à côté.",
+           horaires: "Accessible toute la journée." },
+      5: { nom: "Musée des Civilisations noires", categorie: "Culture", adresse: "Plateau, Dakar",
+           image: "https://placehold.co/1200x600/8b5cf6/ffffff?text=Musee",
+           description: "Un musée qui présente l'histoire et les cultures africaines à travers des expositions variées.",
+           horaires: "Horaires à confirmer sur place." },
+      6: { nom: "Marché de Soumbédioune", categorie: "Restauration", adresse: "Corniche Ouest, Dakar",
+           image: "https://placehold.co/1200x600/16a34a/ffffff?text=Soumbedioune",
+           description: "Poisson frais grillé sur place et artisanat local, au bord de l'océan. Un bon endroit pour déjeuner et acheter des souvenirs.",
+           horaires: "Plus animé en fin de journée. Horaires à confirmer sur place." }
+    };
+
+    const id = new URLSearchParams(window.location.search).get("id");
+    const lieu = lieux[id];
+
+    if (lieu) {
+      document.title = lieu.nom + " - Dakar Découverte";
+      document.getElementById("nom").textContent = lieu.nom;
+      document.getElementById("categorie").textContent = lieu.categorie;
+      document.getElementById("adresse").textContent = lieu.adresse;
+      document.getElementById("description").textContent = lieu.description;
+      document.getElementById("horaires").textContent = lieu.horaires;
+      document.getElementById("image").src = lieu.image;
+      document.getElementById("image").alt = lieu.nom;
+    } else {
+      document.getElementById("nom").textContent = "Lieu introuvable";
+    }
+  </script>
+
+</body>
+</html>
